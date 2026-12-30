@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Demo/">
+    <Project Path="src/Tarian.Light.Demo.ClientApp/Tarian.Light.Demo.ClientApp.csproj" />
+    <Project Path="src/Tarian.Light.Demo.ServerApp/Tarian.Light.Demo.ServerApp.csproj" />
+  </Folder>
+  <Folder Name="/Admin/">
+    <Project Path="src/Tarian.Light.Admin/Tarian.Light.Admin.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Tarian.Light.Tests/Tarian.Light.Tests.csproj" />
+    <Project Path="tests/Tarian.Light.AotSmoke/Tarian.Light.AotSmoke.csproj" />
+  </Folder>
+  <Project Path="src/Tarian.Light/Tarian.Light.csproj" />
+</Solution>

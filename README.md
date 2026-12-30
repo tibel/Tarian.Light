@@ -1,6 +1,6 @@
-# Kinda.Licensing
+# Tarian.Light
 
-Kinda.Licensing issues and validates signed XML software licenses. An issuer signs license
+Tarian.Light issues and validates signed XML software licenses. An issuer signs license
 criteria using an RSA private key. A client verifies the signature with the public key and
 applies validation rules, such as expiration or an application-specific core limit.
 
@@ -19,17 +19,17 @@ string xml = license.ToXmlString();
 Install the .NET 10 SDK or later, then run:
 
 ```powershell
-dotnet build Kinda.Licensing.slnx -c Release
-dotnet test Kinda.Licensing.slnx -c Release
+dotnet build -c Release
+dotnet test -c Release
 ```
 
 `global.json` selects Microsoft.Testing.Platform for `dotnet test`; it does not pin the SDK.
 To smoke-test the source-generated HTTP revocation JSON path under Native AOT, publish and run:
 
 ```powershell
-dotnet publish .\tests\Kinda.Licensing.AotSmoke\Kinda.Licensing.AotSmoke.csproj `
+dotnet publish .\tests\Tarian.Light.AotSmoke\Tarian.Light.AotSmoke.csproj `
   -c Release -r win-x64 -p:PublishAot=true --self-contained true
-.\tests\Kinda.Licensing.AotSmoke\bin\Release\net10.0\win-x64\publish\Kinda.Licensing.AotSmoke.exe
+.\tests\Tarian.Light.AotSmoke\bin\Release\net10.0\win-x64\publish\Tarian.Light.AotSmoke.exe
 ```
 
 ## Demo
@@ -37,8 +37,8 @@ dotnet publish .\tests\Kinda.Licensing.AotSmoke\Kinda.Licensing.AotSmoke.csproj 
 The following PowerShell commands create and validate a license on the same machine:
 
 ```powershell
-$server = Join-Path src Kinda.Licensing.Demo.ServerApp
-$client = Join-Path src Kinda.Licensing.Demo.ClientApp
+$server = Join-Path src Tarian.Light.Demo.ServerApp
+$client = Join-Path src Tarian.Light.Demo.ClientApp
 dotnet run --project $server -- demo-license
 dotnet run --project $client -- demo-license
 ```
@@ -51,17 +51,17 @@ licenses under the same public key. Choose a new directory for another run.
 
 ## Admin CLI
 
-The `Kinda.Licensing.Admin` tool issues and validates license files. It reads issuer PEM keys
+The `Tarian.Light.Admin` tool issues and validates license files. It reads issuer PEM keys
 provided by the caller and never writes private keys:
 
 ```powershell
-dotnet run --project src/Kinda.Licensing.Admin -- issue `
+dotnet run --project src/Tarian.Light.Admin -- issue `
   --private-key issuer-private.pem --output license.xml `
   --public-key-output public-key.pem --type Subscription `
   --expires 2026-12-01T00:00:00Z --metadata LicensedCores=4 `
   --device-id persisted-app-device-id
 
-dotnet run --project src/Kinda.Licensing.Admin -- inspect `
+dotnet run --project src/Tarian.Light.Admin -- inspect `
   --license license.xml --public-key public-key.pem `
   --device-id persisted-app-device-id
 ```
